@@ -56,6 +56,7 @@
             this.btnBilgiGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBilgiGuncelle.UseVisualStyleBackColor = false;
             this.btnBilgiGuncelle.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnBilgiGuncelle.Click += new System.EventHandler(this.btnBilgiGuncelle_Click);
             this.btnBilgiGuncelle.Name = "btnBilgiGuncelle";
             this.btnBilgiGuncelle.TabIndex = 50;
             // 
@@ -221,6 +222,7 @@
             this.MaximizeBox = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Doktor Bilgi Düzenle";
+            this.Load += new System.EventHandler(this.frmDoktorBilgiDuzenle_Load);
             this.Name = "frmDoktorBilgiDuzenle";
             this.ResumeLayout(false);
             this.PerformLayout();

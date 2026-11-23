@@ -24,6 +24,7 @@ namespace HastanePPP
             SqlDataAdapter da1 = new SqlDataAdapter("Select *   from Tbl_Doktorlar", bgl.baglanti());
             da1.Fill(dt1);
             dataGridView1.DataSource = dt1;
+            dataGridView1.Columns["DoktorSifre"].Visible = false;
 
             // branşları komboboxa aktrama  
             SqlCommand komut2 = new SqlCommand("Select BransAd from Tbl_Branslar", bgl.baglanti());
@@ -51,12 +52,13 @@ namespace HastanePPP
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            int secelin = dataGridView1.SelectedCells[0].RowIndex; 
-            txtad.Text = dataGridView1.Rows[secelin].Cells[1].Value.ToString();
-            txtsoyad.Text = dataGridView1.Rows[secelin].Cells[2].Value.ToString();
-            cmbBrans.Text = dataGridView1.Rows[secelin].Cells[3].Value.ToString();
-            mskTc.Text = dataGridView1.Rows[secelin].Cells[4].Value.ToString();
-            txtSifre.Text = dataGridView1.Rows[secelin].Cells[5].Value.ToString();
+            if (e.RowIndex < 0) return;
+            int secelin = e.RowIndex;
+            txtad.Text = Convert.ToString(dataGridView1.Rows[secelin].Cells[1].Value).Trim();
+            txtsoyad.Text = Convert.ToString(dataGridView1.Rows[secelin].Cells[2].Value).Trim();
+            cmbBrans.Text = Convert.ToString(dataGridView1.Rows[secelin].Cells[3].Value).Trim();
+            mskTc.Text = Convert.ToString(dataGridView1.Rows[secelin].Cells[4].Value).Trim();
+            txtSifre.Text = Convert.ToString(dataGridView1.Rows[secelin].Cells[5].Value);
 
 
         }

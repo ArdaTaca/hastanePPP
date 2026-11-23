@@ -270,6 +270,7 @@
             this.msktc.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.msktc.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.msktc.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.msktc.Mask = "00000000000";
             this.msktc.Name = "msktc";
             this.msktc.TabIndex = 18;
             // 

@@ -57,6 +57,7 @@
             this.btnGucnelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGucnelle.UseVisualStyleBackColor = false;
             this.btnGucnelle.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnGucnelle.Click += new System.EventHandler(this.btnGucnelle_Click);
             this.btnGucnelle.Name = "btnGucnelle";
             this.btnGucnelle.TabIndex = 27;
             // 

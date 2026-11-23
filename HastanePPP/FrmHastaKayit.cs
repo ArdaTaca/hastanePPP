@@ -30,7 +30,7 @@ namespace HastanePPP
             komut.Parameters.AddWithValue("@p6", cmbCinsiyet.Text);
             komut.ExecuteNonQuery();
             bgl.baglanti().Close();
-            MessageBox.Show("Kayıt Başarılı Şifreniz : " + txtSifre.Text);
+            MessageBox.Show("Kayıt Başarılı");
         }
     }
 }

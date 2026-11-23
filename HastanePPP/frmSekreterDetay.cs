@@ -61,9 +61,16 @@ namespace HastanePPP
 
         }
 
+        private bool TcTamam
+        {
+            get { string d = msktc.Text.Trim(); return d.Length == 11 && d.All(char.IsDigit); }
+        }
+
         private void btnKaydet_Click(object sender, EventArgs e)
         {
-            SqlCommand komutkaydet = new SqlCommand("insert into Tbl_Randevular (RandevuTarih , RandevuSaat , RandevuBrans,RandevuDoktor) values (@p1,@p2,@p3,@p4)" , bgl.baglanti());
+            SqlCommand komutkaydet = new SqlCommand("insert into Tbl_Randevular (RandevuTarih , RandevuSaat , RandevuBrans,RandevuDoktor,RandevDurum,HastaTc) values (@p1,@p2,@p3,@p4,@p5,@p6)" , bgl.baglanti());
+            komutkaydet.Parameters.AddWithValue("@p5", chkDurum.Checked || TcTamam);
+            komutkaydet.Parameters.Add("@p6", SqlDbType.Char, 11).Value = TcTamam ? (object)msktc.Text : DBNull.Value;
             komutkaydet.Parameters.AddWithValue("@p1", msktarih.Text);
             komutkaydet.Parameters.AddWithValue("@p2", mskSaat.Text);
             komutkaydet.Parameters.AddWithValue("@p3", cmbBrans.Text);
@@ -172,12 +179,13 @@ namespace HastanePPP
                     return;
                 }
 
-                SqlCommand komut = new SqlCommand("Update Tbl_Randevular set RandevuTarih = @p1, RandevuSaat = @p2, RandevuBrans = @p3, Randevudoktor = @p4, RandevDurum = @p5 where Randevuid = @id", baglanti);
+                SqlCommand komut = new SqlCommand("Update Tbl_Randevular set RandevuTarih = @p1, RandevuSaat = @p2, RandevuBrans = @p3, Randevudoktor = @p4, RandevDurum = @p5, HastaTc = @p6, HastaSikayet = CASE WHEN @p6 IS NULL THEN NULL ELSE HastaSikayet END where Randevuid = @id", baglanti);
+                komut.Parameters.Add("@p6", SqlDbType.Char, 11).Value = TcTamam ? (object)msktc.Text : DBNull.Value;
                 komut.Parameters.AddWithValue("@p1", msktarih.Text);
                 komut.Parameters.AddWithValue("@p2", mskSaat.Text);
                 komut.Parameters.AddWithValue("@p3", cmbBrans.Text);
                 komut.Parameters.AddWithValue("@p4", cmbDoktor.Text);
-                komut.Parameters.AddWithValue("@p5", chkDurum.Checked);
+                komut.Parameters.AddWithValue("@p5", chkDurum.Checked || TcTamam);
                 komut.Parameters.AddWithValue("@id", id);
                 komut.ExecuteNonQuery();
             }

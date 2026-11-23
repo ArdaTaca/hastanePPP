@@ -210,6 +210,7 @@
             this.btnRandevuAl.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRandevuAl.UseVisualStyleBackColor = false;
             this.btnRandevuAl.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnRandevuAl.Click += new System.EventHandler(this.btnRandevuAl_Click);
             this.btnRandevuAl.Name = "btnRandevuAl";
             this.btnRandevuAl.TabIndex = 8;
             // 
@@ -392,6 +393,7 @@
             this.dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dataGridView2.DefaultCellStyle = dataGridViewCellStyle5;
             this.dataGridView2.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            this.dataGridView2.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellClick);
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.RowHeadersWidth = 51;
             this.dataGridView2.RowTemplate.Height = 24;

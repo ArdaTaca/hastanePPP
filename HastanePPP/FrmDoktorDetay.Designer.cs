@@ -206,6 +206,7 @@
             this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
@@ -240,6 +241,7 @@
             this.btnCikis.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCikis.UseVisualStyleBackColor = false;
             this.btnCikis.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnCikis.Click += new System.EventHandler(this.btnCikis_Click);
             this.btnCikis.Name = "btnCikis";
             this.btnCikis.TabIndex = 3;
             // 
@@ -272,6 +274,7 @@
             this.btnDuyurular.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDuyurular.UseVisualStyleBackColor = false;
             this.btnDuyurular.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnDuyurular.Click += new System.EventHandler(this.btnDuyurular_Click);
             this.btnDuyurular.Name = "btnDuyurular";
             this.btnDuyurular.TabIndex = 1;
             // 
@@ -288,6 +291,7 @@
             this.btnGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGuncelle.UseVisualStyleBackColor = false;
             this.btnGuncelle.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnGuncelle.Click += new System.EventHandler(this.btnGuncelle_Click);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.TabIndex = 0;
             // 

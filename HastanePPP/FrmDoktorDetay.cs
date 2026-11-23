@@ -42,6 +42,36 @@ namespace HastanePPP
             }
         }
 
+        private void btnGuncelle_Click(object sender, EventArgs e)
+        {
+            frmDoktorBilgiDuzenle fr = new frmDoktorBilgiDuzenle();
+            fr.Tc = Tc;
+            fr.ShowDialog();
+            FrmDoktorDetay_Load(this, EventArgs.Empty);
+        }
+
+        private void btnDuyurular_Click(object sender, EventArgs e)
+        {
+            StringBuilder metin = new StringBuilder();
+            using (SqlConnection baglanti = bgl.baglanti())
+            using (SqlDataReader dr = new SqlCommand("Select Duyuru from Tbl_Duyurular order by Duyuruid desc", baglanti).ExecuteReader())
+            {
+                while (dr.Read()) metin.AppendLine("• " + dr[0]);
+            }
+            MessageBox.Show(metin.Length > 0 ? metin.ToString() : "Henüz duyuru yok.", "Duyurular");
+        }
+
+        private void btnCikis_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            rchSikayet.Text = Convert.ToString(dataGridView1.Rows[e.RowIndex].Cells["HastaSikayet"].Value);
+        }
+
         public FrmDoktorDetay()
         {
             InitializeComponent();
